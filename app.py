@@ -26,12 +26,12 @@ from agent import PROVIDERS, Agent  # noqa: E402
 
 MODELS = {"gemini": "Gemini 3.5 Flash-Lite (Google AI Studio)",
           "groq": "gpt-oss-120b (Groq)"}
-EXAMPLES = [
-    "מה לעשות עם חשבונית INV-9055?",
-    "האם לאשר את חשבונית INV-9119?",
-    "כמה חשבוניות חסומות יש לספק Nordfilm, ומה הבעיות בהן?",
-    "הראה לי את החשבוניות החסומות מינואר 2025",
-    "בדוק את חשבונית INV-9011 ורשום את ההחלטה",
+EXAMPLES = [  # (short button label, full question)
+    ("INV-9055: מה לעשות?", "מה לעשות עם חשבונית INV-9055?"),
+    ("INV-9119: לאשר?", "האם לאשר את חשבונית INV-9119?"),
+    ("חסומות של Nordfilm", "כמה חשבוניות חסומות יש לספק Nordfilm, ומה הבעיות בהן?"),
+    ("חסומות בינואר 2025", "הראה לי את החשבוניות החסומות מינואר 2025"),
+    ("INV-9011: בדוק ורשום", "בדוק את חשבונית INV-9011 ורשום את ההחלטה"),
 ]
 ISSUE_HE = {"price_above_po": "מחיר מעל ההזמנה", "qty_above_received": "כמות מעל מה שנקלט",
             "duplicate": "חשבונית כפולה", "no_receipt": "אין קליטה במחסן",
@@ -100,8 +100,8 @@ st.write("בודק חשבוניות ספקים מול הזמנת הרכש ומה
 
 st.caption("שאלות לדוגמה:")
 cols = st.columns(len(EXAMPLES))
-for col, q in zip(cols, EXAMPLES):
-    if col.button(q, width="stretch"):
+for col, (label, q) in zip(cols, EXAMPLES):
+    if col.button(label, help=q, width="stretch"):
         ss.queued = q
 
 
@@ -120,12 +120,14 @@ def show_table(step):
         st.dataframe(df, hide_index=True, width="stretch")
     elif step["tool"] == "match_invoice":
         inv, po, gr = r.get("invoice") or {}, r.get("purchase_order") or {}, r.get("goods_receipt") or {}
+        def cell(v):
+            return "—" if v is None or v == "" else str(v)
         st.dataframe(pd.DataFrame({
             "שדה": ["מק\"ט", "כמות", "מחיר ליחידה", "תאריך"],
-            "הזמנת רכש": [po.get("sku"), po.get("qty_ordered"), po.get("unit_price"), po.get("po_date")],
-            "קליטה במחסן": [gr.get("sku"), gr.get("qty_received"), None, gr.get("gr_date")],
-            "חשבונית": [inv.get("sku"), inv.get("qty_billed"), inv.get("unit_price"), inv.get("inv_date")],
-        }).astype(str).replace({"None": "—", "nan": "—"}), hide_index=True, width="stretch")
+            "הזמנת רכש": [cell(po.get(k)) for k in ("sku", "qty_ordered", "unit_price", "po_date")],
+            "קליטה במחסן": [cell(gr.get("sku")), cell(gr.get("qty_received")), "—", cell(gr.get("gr_date"))],
+            "חשבונית": [cell(inv.get(k)) for k in ("sku", "qty_billed", "unit_price", "inv_date")],
+        }), hide_index=True, width="stretch")
         issues = r.get("issues") or []
         status = "✅ תואמת" if r.get("status") == "matched" else "⛔ חסומה"
         st.caption(f"{r['inv_id']}: {status}" + (" | " + ", ".join(ISSUE_HE.get(i["type"], i["type"])
