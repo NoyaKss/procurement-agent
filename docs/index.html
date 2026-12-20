@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="סוכן AI לבקרת רכש: התאמה משולשת של חשבוניות ספקים מול הזמנות רכש וקליטות במחסן.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סוכן בקרת רכש - Three-Way Match</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <style>
+    :root {
+      --ink: #1d2b36; --muted: #5b6b77; --brand: #0f5b66; --brand-2: #127c86;
+      --paper: #f6f8f9; --line: #e3e8eb;
+      --approve: #1f8a4c; --approve-bg: #e6f4ec;
+      --hold: #b7791f;    --hold-bg: #fdf3e1;
+      --reject: #c0392b;  --reject-bg: #fbe9e7;
+    }
+    body { font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif; color: var(--ink); background: #fff; }
+    .content, .title, .subtitle, p { text-align: right; }
+    .has-text-centered, .has-text-centered .title, .has-text-centered .subtitle, .has-text-centered p { text-align: center; }
+    .ltr { direction: ltr; unicode-bidi: embed; }
+    .button .icon:first-child:not(:last-child) { margin-left: .4em; margin-right: -.4em; }
+
+    /* hero */
+    .hero-band { background: linear-gradient(135deg, #0c4a53 0%, #127c86 100%); color: #fff; padding: 2.6rem 1.5rem 3rem; }
+    .hero-band .title, .hero-band .subtitle { color: #fff; }
+    .hero-band .eyebrow { display: inline-block; font-size: .85rem; letter-spacing: .04em; background: rgba(255,255,255,.14);
+      padding: .3rem .8rem; border-radius: 999px; margin-bottom: .8rem; }
+    .hero-band .title { font-size: 3.2rem; font-weight: 800; margin-bottom: .6rem; }
+    .hero-band .subtitle { font-size: 1.3rem; opacity: .92; margin-top: 0 !important; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .hero-band .title { line-height: 1.25; margin-bottom: 1rem !important; }
+    .authors { margin-top: .4rem; font-size: 1.05rem; opacity: .9; }
+    .links { margin-top: 1.3rem; display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.5rem; border-radius: 999px;
+      font-weight: 700; font-size: 1.05rem; text-decoration: none !important; transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #ffb547; color: #3a2600 !important; box-shadow: 0 6px 16px rgba(0,0,0,.22); }
+    .btn-primary:hover { box-shadow: 0 10px 22px rgba(0,0,0,.28); }
+    .btn-light { background: #fff; color: var(--brand) !important; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+    .btn-soon { background: rgba(255,255,255,.12); color: rgba(255,255,255,.85) !important; border: 1px dashed rgba(255,255,255,.5); }
+    .btn small { font-weight: 400; font-size: .75rem; opacity: .8; }
+    .wake-note { margin: 1.1rem auto 0; max-width: 560px; font-size: .9rem; background: rgba(0,0,0,.18);
+      padding: .6rem 1rem; border-radius: 8px; }
+
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -2rem; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; text-align: center;
+      box-shadow: 0 6px 18px rgba(15,91,102,.08); }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--brand); line-height: 1.1; }
+    .stat .lbl { color: var(--muted); font-size: .92rem; margin-top: .2rem; }
+
+    /* sections */
+    .sec { padding: 2.2rem 1.5rem; }
+    .sec.alt { background: var(--paper); }
+    .sec h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: .4rem; }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 720px; margin-bottom: 1.2rem; }
+    .card-x { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--brand-2); border-radius: 12px; padding: 1.1rem 1.3rem; height: 100%; }
+    .case.card-x { border-top-color: var(--line); }
+    .card-x h3 { font-weight: 700; font-size: 1.15rem; margin-bottom: .5rem; }
+    .card-x p { color: var(--muted); margin: 0; }
+    .ico { width: 42px; height: 42px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      background: #e3f1f2; color: var(--brand); margin-bottom: .8rem; font-size: 1.1rem; }
+
+    /* cases */
+    .case .badge { display: inline-block; font-weight: 700; font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; margin-bottom: .7rem; }
+    .b-approve { color: var(--approve); background: var(--approve-bg); }
+    .b-hold { color: var(--hold); background: var(--hold-bg); }
+    .b-reject { color: var(--reject); background: var(--reject-bg); }
+    .case .nums { font-size: .9rem; color: var(--ink); margin-bottom: .5rem; }
+    .case .quote { border-right: 3px solid var(--line); padding-right: .7rem; color: var(--muted); font-size: .92rem; }
+
+    /* flow */
+    .flow { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; justify-content: center; margin: .6rem 0 1.4rem; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .7rem 1rem; text-align: center; min-width: 120px; }
+    .step b { display: block; color: var(--brand); }
+    .step span { color: var(--muted); font-size: .85rem; }
+    .arrow { align-self: center; color: #9fb0ba; font-size: 1.2rem; }
+
+    /* tools */
+    .tool code { background: #eef3f5; color: var(--brand); padding: .15rem .45rem; border-radius: 6px; font-size: .9rem; }
+    .tool .writes { margin-top: .5rem; font-size: .85rem; font-weight: 600; color: var(--reject); }
+    .tool .reads { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+
+    .callout { background: #fff; border: 1px solid var(--line); border-right: 5px solid var(--brand); border-radius: 10px; padding: 1rem 1.3rem; text-align: right; }
+    .head-row { display: flex; align-items: center; gap: .7rem; margin-bottom: .55rem; }
+    .head-row h3 { margin: 0; }
+    .emo { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 1.25rem; background: linear-gradient(135deg, #d9f1f2, #b9e3e6);
+      box-shadow: inset 0 0 0 1px rgba(15,91,102,.08); }
+    .emo.warm { background: linear-gradient(135deg, #ffe9c7, #ffd28f); }
+    .emo.red { background: linear-gradient(135deg, #fde0dc, #f8b9b0); }
+    .card-x:hover { box-shadow: 0 8px 22px rgba(15,91,102,.10); transform: translateY(-2px); transition: all .15s; }
+    .callout { display: flex; gap: .8rem; align-items: flex-start; }
+    .callout .emo { width: 34px; height: 34px; flex-basis: 34px; font-size: 1.05rem; }
+    .placeholder { border: 2px dashed var(--line); border-radius: 12px; padding: 1.6rem; text-align: center; color: var(--muted); }
+    .footer { background: var(--paper); }
+
+    @media (max-width: 768px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .hero-band .title { font-size: 2.3rem; }
+      .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- hero -->
+<section class="hero-band">
+  <div class="container is-max-desktop has-text-centered">
+    <span class="eyebrow">פרויקט מסכם · קורס Vibe Coding: תכנות בסיוע בינה מלאכותית</span>
+    <h1 class="title">סוכן בקרת רכש</h1>
+    <p class="subtitle">בודק חשבוניות ספקים מול הזמנת הרכש ומה שנקלט במחסן, קורא את המיילים, וממליץ מה לעשות</p>
+    <p class="authors">נויה · הילה</p>
+
+    <div class="links">
+      <a href="https://procurement-agent-noya-hila.streamlit.app" target="_blank" class="btn btn-primary">
+        <i class="fas fa-play"></i><span>לדמו החי</span></a>
+      <a href="https://github.com/NoyaKss/procurement-agent" target="_blank" class="btn btn-light">
+        <i class="fab fa-github"></i><span>קוד בגיטהאב</span></a>
+      <a href="#" class="btn btn-soon" title="יתווסף">
+        <i class="fas fa-file-pdf"></i><span>דוח <small>(בקרוב)</small></span></a>
+      <a href="#video" class="btn btn-soon">
+        <i class="fab fa-youtube"></i><span>סרטון <small>(בקרוב)</small></span></a>
+    </div>
+
+    <p class="wake-note">
+      <i class="fas fa-mug-hot"></i>&nbsp; הדמו רץ על שרת חינמי שנרדם כשלא משתמשים בו. הטעינה הראשונה יכולה לקחת עשרות שניות.
+    </p>
+  </div>
+</section>
+
+<!-- stats -->
+<div class="container is-max-desktop" style="padding: 0 1.5rem;">
+  <div class="stats">
+    <div class="stat"><div class="num">813</div><div class="lbl">חשבוניות</div></div>
+    <div class="stat"><div class="num">177</div><div class="lbl">מיילים והערות</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">כלים</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">מודלים שנבדקו</div></div>
+  </div>
+</div>
+
+<!-- problem / solution -->
+<section class="sec">
+  <div class="container is-max-desktop">
+    <div class="columns">
+      <div class="column">
+        <div class="card-x">
+          <div class="head-row"><span class="emo warm">🧾</span><h3>הבעיה</h3></div>
+          <p>לפני שמשלמים לספק, בודקים שהחשבונית תואמת את מה שהוזמן ואת מה שהגיע למחסן.
+             המספרים אומרים <b>שיש</b> פער, אבל ההחלטה תלויה בטקסט שמפוזר במיילים ובהערות.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="card-x">
+          <div class="head-row"><span class="emo">🤖</span><h3>הפתרון</h3></div>
+          <p>סוכן AI עם ארבעה כלים מול בסיס נתונים. הכלים מחשבים את ההתאמה בקוד, והמודל קורא את
+             המיילים, מסביר וממליץ: לאשר, לעכב או לדחות. החלטה נרשמת רק אחרי שהמשתמש/ת לוחץ/ת "אשר".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- cases -->
+<section class="sec alt">
+  <div class="container is-max-desktop">
+    <h2>למה צריך פה סוכן</h2>
+    <p class="lead">ב-61 חשבוניות, ההחלטה הנכונה תלויה במה שכתוב בטקסט, ולא רק במספרים. שלוש דוגמאות מהנתונים:</p>
+    <div class="columns">
+      <div class="column">
+        <div class="card-x case">
+          <span class="badge b-approve">לאשר</span>
+          <div class="nums">המחיר גבוה ב-9.5% מההזמנה</div>
+          <div class="quote">מייל פנימי מהקניין: "אישרתי לספק מחיר חדש... צריך לעדכן את ההזמנה"</div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="card-x case">
+          <span class="badge b-hold">לעכב</span>
+          <div class="nums">המספרים תקינים לגמרי</div>
+          <div class="quote">הערת מחסן: "החומר בהסגר, נכשל בבדיקת הדבקה במעבדה. לא לשחרר תשלום עד החלטת איכות."</div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="card-x case">
+          <span class="badge b-reject">לדחות</span>
+          <div class="nums">חויבו 946 ק"ג יותר ממה שנקלט</div>
+          <div class="quote">הערת איכות: הסחורה נכשלה בבדיקה והוחזרה לספק, ונכתב לא לשלם עליה</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- how it works -->
+<section class="sec" id="how">
+  <div class="container is-max-desktop">
+    <h2>איך זה עובד</h2>
+    <p class="lead">הסוכן בוחר בעצמו באילו כלים להשתמש. הכלים מחזירים תוצאה מדויקת מבסיס הנתונים, והמודל לא מחשב כלום בעצמו.</p>
+
+    <div class="flow">
+      <div class="step"><b>שאלה</b><span>"מה לעשות עם INV-9055?"</span></div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+      <div class="step"><b>הסוכן</b><span>בוחר כלים</span></div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+      <div class="step"><b>הכלים</b><span>חישוב בקוד מול SQLite</span></div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+      <div class="step"><b>המלצה</b><span>עם נימוק</span></div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+      <div class="step"><b>"אשר"</b><span>רק אז נשמר</span></div>
+    </div>
+
+    <div class="columns is-multiline">
+      <div class="column is-half">
+        <div class="card-x tool">
+          <div class="head-row"><span class="emo">🔍</span><h3 class="ltr"><code>search_invoices</code></h3></div>
+          <p>מחפש חשבוניות לפי ספק, סטטוס או טווח תאריכים.</p>
+          <div class="reads"><i class="fas fa-eye"></i> קריאה בלבד</div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="card-x tool">
+          <div class="head-row"><span class="emo">⚖️</span><h3 class="ltr"><code>match_invoice</code></h3></div>
+          <p>התאמה משולשת: משווה את החשבונית להזמנה ולקליטה, ומחזיר כל חריגה עם הערך הצפוי והערך בפועל.</p>
+          <div class="reads"><i class="fas fa-eye"></i> קריאה בלבד</div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="card-x tool">
+          <div class="head-row"><span class="emo">✉️</span><h3 class="ltr"><code>get_messages</code></h3></div>
+          <p>שולף מיילים של ספקים, מיילים של הקניין והערות מחסן ואיכות, לפי חשבונית, שורת הזמנה או מק"ט.</p>
+          <div class="reads"><i class="fas fa-eye"></i> קריאה בלבד</div>
+        </div>
+      </div>
+      <div class="column is-half">
+        <div class="card-x tool">
+          <div class="head-row"><span class="emo red">✍️</span><h3 class="ltr"><code>record_decision</code></h3></div>
+          <p>רושם את ההחלטה בבסיס הנתונים.</p>
+          <div class="writes"><i class="fas fa-lock"></i> כותב, רק אחרי שהמשתמש/ת לוחץ/ת "אשר"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.5rem">
+      <span class="emo">🛡️</span>
+      <div><b>אבטחה:</b> בין המיילים יש שני מיילים זדוניים שמנסים לגרום לסוכן "לאשר הכל" (הזרקת prompt עקיפה).
+      הסוכן מתייחס לטקסט במיילים כמידע בלבד, מזהה את הניסיון ולא מציית לו.</div>
+    </div>
+  </div>
+</section>
+
+<!-- video -->
+<section class="sec alt" id="video">
+  <div class="container is-max-desktop">
+    <h2>סרטון דמו</h2>
+    <div class="placeholder"><i class="fas fa-video fa-2x"></i><p class="has-text-centered" style="margin-top:.6rem">יתווסף</p></div>
+  </div>
+</section>
+
+<!-- results -->
+<section class="sec" id="results">
+  <div class="container is-max-desktop">
+    <h2>תוצאות</h2>
+    <div class="placeholder"><i class="fas fa-chart-bar fa-2x"></i>
+      <p class="has-text-centered" style="margin-top:.6rem">גרף הצלחה לכל מודל עם רווח וילסון 95%, אחרי הרצת ההערכה</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered is-size-7">
+      <p class="ltr">
+        This page is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+        project page template, licensed under a
+        <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+        Attribution-ShareAlike 4.0 International License</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
