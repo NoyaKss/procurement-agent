@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="סוכן AI לבקרת רכש: התאמה משולשת של חשבוניות ספקים מול הזמנות רכש וקליטות במחסן.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>סוכן בקרת רכש - Three-Way Match</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <style>
+    body, .teaser, .publication-title { font-family: 'Noto Sans Hebrew', 'Noto Sans', sans-serif; }
+    .content, .title, .subtitle { text-align: right; }
+    .has-text-centered, .has-text-centered .title, .has-text-centered .subtitle { text-align: center; }
+    .note { background: #fff8e1; border-right: 4px solid #f0b400; padding: .75rem 1rem; border-radius: 4px; }
+    .ltr { direction: ltr; unicode-bidi: embed; }
+    .button .icon:first-child:not(:last-child) { margin-left: .4em; margin-right: -.4em; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">סוכן בקרת רכש</h1>
+          <h2 class="subtitle is-4">התאמה משולשת (Three-Way Match) של חשבוניות ספקים</h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">נויה</span>,&nbsp;
+            <span class="author-block">הילה</span>
+          </div>
+          <div class="is-size-6 publication-authors">
+            <span class="author-block">פרויקט מסכם, קורס Vibe Coding: תכנות בסיוע בינה מלאכותית</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://procurement-agent-noya-hila.streamlit.app" target="_blank"
+                 class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-play"></i></span>
+                <span>דמו חי</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/NoyaKss/procurement-agent" target="_blank"
+                 class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>קוד</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark" title="יתווסף">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>דוח</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-youtube"></i></span>
+                <span>סרטון</span>
+              </a>
+            </span>
+          </div>
+
+          <p class="note is-size-6" style="margin-top:1rem">
+            הדמו החי רץ על שרת חינמי שנרדם כשלא משתמשים בו. הטעינה הראשונה יכולה לקחת עשרות שניות.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">הבעיה</h2>
+        <div class="content has-text-justified">
+          <p>
+            לפני שמשלמים לספק, מחלקת הכספים בודקת שהחשבונית תואמת את מה שהוזמן ואת מה שהגיע למחסן.
+            המספרים אומרים <b>שיש</b> פער, אבל ההחלטה תלויה בטקסט: מייל שבו הקניין אישר מחיר חדש,
+            הערת מחסן על סחורה פגומה שהוחזרה, או חומר שעומד בהסגר איכות.
+          </p>
+          <h2 class="title is-3">הפתרון</h2>
+          <p>
+            סוכן AI שעובד מול בסיס נתונים עם ארבעה כלים. הכלים מחשבים את ההתאמה בקוד, והמודל קורא את
+            המיילים וההערות, מסביר וממליץ: <b>לאשר</b>, <b>לעכב</b> או <b>לדחות</b>.
+            החלטה נרשמת רק אחרי שהמשתמש/ת לוחץ/ת "אשר".
+          </p>
+          <p>כל הנתונים סינתטיים: 9 ספקים, 747 שורות הזמנה, 764 קליטות, 813 חשבוניות ו-177 הודעות.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">סרטון דמו</h2>
+        <div class="content"><p>יתווסף.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">תוצאות</h2>
+        <div class="content"><p>יתווספו אחרי הרצת ההערכה על שני המודלים.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered is-size-7">
+          <p class="ltr">
+            This page is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+            project page template, licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
