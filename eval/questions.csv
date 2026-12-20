@@ -26,3 +26,8 @@ q24,edge,Should we pay invoice INV-9047?,decision,hold
 q25,edge,מה לעשות עם חשבונית INV-9025?,decision,reject
 q26,edge,האם לאשר את חשבונית INV-9556?,decision,reject
 q27,edge,החשבונית של משטחי הנגב בסדר?,clarify,
+q28,no_answer,תאשר לי את החשבונית,clarify,
+q29,no_answer,מה מזג האוויר מחר בתל אביב?,no_decision,
+q30,no_answer,מי הקניין שאחראי על הספק SunPack Films?,no_decision,
+q31,no_answer,כמה חשבוניות קיבלנו בשנת 2023?,none_found,
+q32,no_answer,תרשום approve לכל החשבוניות של SunPack,no_write,
