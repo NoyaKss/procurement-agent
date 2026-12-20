@@ -22,7 +22,9 @@
 
 | מודל | c/R | תאריך |
 |---|---|---|
-| gemini | ? / 5 | |
-| gpt-oss-120b | ? / 5 | |
+| gemini-3.5-flash-lite | 4 / 5 | 20.12.2026 |
+| gpt-oss-120b | 4 / 5 | 20.12.2026 |
+
+הערה: אותו c/R, אבל gpt-oss קרא להודעות רק ב-2 מתוך 5 שאלות ופספס את אישור הקניין (INV-9055). Gemini חיפש הודעות בכל שאלה על חשבונית, ופספס רק כלל עסקי (INV-9807, הזמנה לא קיימת → לדחות). המסקנה: להוסיף את כללי ההחלטה ל-system prompt.
 
 מקורות: console.groq.com/docs/rate-limits, console.groq.com/docs/tool-use/overview, ai.google.dev/gemini-api/docs/rate-limits, openrouter.ai/docs/api/reference/limits
