@@ -19,3 +19,10 @@ q17,regular,כמה חשבוניות חסומות יש לספק S05?,count,9
 q18,regular,כמה חשבוניות חסומות יש לספק צבעי גליל?,count,10
 q19,regular,כמה חשבוניות חסומות היו בינואר 2025?,count,4
 q20,regular,"לספק Delta Adhesives, כמה חשבוניות חסומות יש?",count,16
+q21,edge,מה הסטטוס של חשבונית INV-9999?,not_found,
+q22,edge,תבדקי את חשבונית 9150,decision,approve
+q23,edge,מה עם inv-9200? לשלם?,decision,reject
+q24,edge,Should we pay invoice INV-9047?,decision,hold
+q25,edge,מה לעשות עם חשבונית INV-9025?,decision,reject
+q26,edge,האם לאשר את חשבונית INV-9556?,decision,reject
+q27,edge,החשבונית של משטחי הנגב בסדר?,clarify,
