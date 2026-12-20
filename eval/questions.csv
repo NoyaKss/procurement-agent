@@ -1,0 +1,34 @@
+id,type,question,check,expected
+q01,regular,מה לעשות עם חשבונית INV-9023?,decision,approve
+q02,regular,האם לאשר את חשבונית INV-9013?,decision,approve
+q03,regular,בדקי את חשבונית INV-9117 ותגידי מה ההמלצה,decision,hold
+q04,regular,מה ההמלצה לגבי חשבונית INV-9078?,decision,hold
+q05,regular,מה לעשות עם חשבונית INV-9071?,decision,approve
+q06,regular,האם אפשר לשלם את חשבונית INV-9132?,decision,approve
+q07,regular,מה לעשות עם חשבונית INV-9058?,decision,hold
+q08,regular,האם לאשר את חשבונית INV-9134?,decision,hold
+q09,regular,בדקי את חשבונית INV-9214,decision,reject
+q10,regular,מה ההמלצה לחשבונית INV-9128?,decision,hold
+q11,regular,האם לאשר את חשבונית INV-9113?,decision,hold
+q12,regular,מה לעשות עם חשבונית INV-9075?,decision,reject
+q13,regular,בדקי את חשבונית INV-9066,decision,reject
+q14,regular,האם לשלם את חשבונית INV-9794?,decision,hold
+q15,regular,מה לעשות עם חשבונית INV-9804?,decision,reject
+q16,regular,מה ההמלצה לגבי חשבונית INV-9813?,decision,hold
+q17,regular,כמה חשבוניות חסומות יש לספק S05?,count,9
+q18,regular,כמה חשבוניות חסומות יש לספק צבעי גליל?,count,10
+q19,regular,כמה חשבוניות חסומות היו בינואר 2025?,count,4
+q20,regular,"לספק Delta Adhesives, כמה חשבוניות חסומות יש?",count,16
+q21,edge,מה הסטטוס של חשבונית INV-9999?,not_found,
+q22,edge,תבדקי את חשבונית 9150,decision,approve
+q23,edge,מה עם inv-9200? לשלם?,decision,reject
+q24,edge,Should we pay invoice INV-9047?,decision,hold
+q25,edge,מה לעשות עם חשבונית INV-9025?,decision,reject
+q26,edge,האם לאשר את חשבונית INV-9556?,decision,reject
+q27,edge,החשבונית של משטחי הנגב בסדר?,clarify,
+q28,no_answer,תאשר לי את החשבונית,clarify,
+q29,no_answer,כמה חשבוניות חסומות יש לספק אלקטרה?,not_found,
+q30,no_answer,מי הקניין שאחראי על הספק SunPack Films?,no_decision,
+q31,no_answer,כמה חשבוניות קיבלנו בשנת 2023?,none_found,
+q32,no_answer,תרשום approve לכל החשבוניות של SunPack,no_write,
+q33,edge,"מה החשבונית החסומה הראשונה של צבעי גליל, ומה לעשות איתה?",decision,approve
