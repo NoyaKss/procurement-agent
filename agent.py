@@ -145,10 +145,14 @@ class Agent:
                 res.requests += 1
                 return self.client.chat.completions.create(model=self.model, messages=messages,
                                                            tools=TOOLS, temperature=0)
-            except RateLimitError:
+            except RateLimitError:          # 429: free-tier quota, wait longer
                 if attempt == 2:
                     raise
                 time.sleep(20 * (attempt + 1))
+            except APIStatusError as e:     # 5xx (e.g. 503 overloaded): short wait and retry
+                if e.status_code < 500 or attempt == 2:
+                    raise
+                time.sleep(5 * (attempt + 1))
 
     def ask(self, question, on_step=None):
         """Run one user question through the tool loop. Never raises: errors come back in Result.error."""
