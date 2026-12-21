@@ -4,15 +4,18 @@ and saves one row per question to eval/results_<provider>.csv.
 
     python eval/evaluate.py groq                 # all questions not yet answered
     python eval/evaluate.py gemini --only q01,q02
+    python eval/evaluate.py summary              # c/R, Wilson 95%, failure types, budget
 
 Runs are resumable: questions already in the results file are skipped, so a run
 stopped by the free-tier daily limit can be continued the next day (or with the
 other teammate's key). Delete a row from the results file to re-run it.
 """
 import csv
+import math
 import re
 import sys
 import time
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -86,12 +89,23 @@ def classify_failure(q, r):
     return "המציא תשובה / החלטה שגויה"
 
 
+def wilson(c, n, z=1.96):
+    """Wilson score interval for c successes out of n (95% by default)."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = c / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
 def results_path(provider):
     return EVAL / f"results_{provider}.csv"
 
 
 def run(provider, only=None):
-    from agent import Agent  # imported here so the module loads without API keys
+    from agent import Agent  # imported here so "summary" works without API keys
     agent = Agent(provider)
     path = results_path(provider)
     done = set()
@@ -126,8 +140,43 @@ def run(provider, only=None):
                   f"  ({r.requests} requests){'  ' + row['failure'] if not ok else ''}\n")
 
 
+def summary():
+    lines = ["# תוצאות ההערכה", ""]
+    for path in sorted(EVAL.glob("results_*.csv")):
+        with open(path, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        if not rows:
+            continue
+        model = rows[0]["model"]
+        c, n = sum(int(r["correct"]) for r in rows), len(rows)
+        lo, hi = wilson(c, n)
+        reqs = sum(int(r["requests"] or 0) for r in rows)
+        lines += [f"## {model}", "",
+                  f"**סך הכול: {c}/{n} = {c / n:.0%}**, רווח וילסון 95%: [{lo:.0%}, {hi:.0%}]. "
+                  f"בקשות למודל: {reqs} (ממוצע {reqs / n:.1f} לשאלה).", "",
+                  "| סוג שאלה | c/R | אחוז | וילסון 95% |", "|---|---|---|---|"]
+        by = defaultdict(list)
+        for r in rows:
+            by[r["type"]].append(int(r["correct"]))
+        for t in ("regular", "edge", "no_answer"):
+            if t in by:
+                ct, nt = sum(by[t]), len(by[t])
+                a, b = wilson(ct, nt)
+                lines.append(f"| {t} | {ct}/{nt} | {ct / nt:.0%} | [{a:.0%}, {b:.0%}] |")
+        fails = Counter(r["failure"] for r in rows if r["failure"])
+        lines += ["", "סיווג כשלים: " + (", ".join(f"{k}: {v}" for k, v in fails.items()) or "אין"), "",
+                  "שאלות שנכשלו: " + (", ".join(r["id"] for r in rows if r["correct"] == "0") or "אין"), ""]
+    out = EVAL / "summary.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines))
+    print(f"\nנשמר ב-{out.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("usage: python eval/evaluate.py gemini|groq [--only q01,q02]")
-    only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[2] == "--only" else None
-    run(sys.argv[1], only)
+        sys.exit("usage: python eval/evaluate.py gemini|groq [--only q01,q02]  |  python eval/evaluate.py summary")
+    if sys.argv[1] == "summary":
+        summary()
+    else:
+        only = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[2] == "--only" else None
+        run(sys.argv[1], only)
