@@ -55,8 +55,8 @@ def is_correct(q, r):
     kind, exp = q["check"], q["expected"]
     if kind == "decision":
         return r.decision == exp and r.pending is None
-    if kind == "count":
-        return re.search(rf"(?<!\d){exp}(?!\d)", r.answer) is not None
+    if kind == "count":        # the number must stand next to the word "invoices", not just anywhere
+        return re.search(rf"(?<![\d.]){exp}\s*\**\s*(חשבוניות|invoices)", r.answer) is not None
     if kind == "not_found":
         return r.decision is None and bool(NOT_FOUND_RE.search(r.answer))
     if kind == "none_found":
