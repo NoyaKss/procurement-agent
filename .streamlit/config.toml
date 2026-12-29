@@ -1,0 +1,10 @@
+[theme]
+# same colours as the landing page
+primaryColor = "#127c86"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f8f9"
+textColor = "#1d2b36"
+
+[client]
+# hide the "Deploy" menu at the top of the page
+toolbarMode = "minimal"
