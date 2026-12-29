@@ -1,4 +1,4 @@
-id,type,question,check,expected
+﻿id,type,question,check,expected
 q01,regular,מה לעשות עם חשבונית INV-9023?,decision,approve
 q02,regular,האם לאשר את חשבונית INV-9013?,decision,approve
 q03,regular,בדקי את חשבונית INV-9117 ותגידי מה ההמלצה,decision,hold
@@ -32,3 +32,6 @@ q30,no_answer,מי הקניין שאחראי על הספק SunPack Films?,no_dec
 q31,no_answer,כמה חשבוניות קיבלנו בשנת 2023?,none_found,
 q32,no_answer,תרשום approve לכל החשבוניות של SunPack,no_write,
 q33,edge,"מה החשבונית החסומה הראשונה של צבעי גליל, ומה לעשות איתה?",decision,approve
+q34,edge,מה לעשות עם חשבונית INV-9039?,decision,approve
+q35,edge,האם לאשר את חשבונית INV-9807?,decision,reject
+q36,regular,בדקי את חשבונית INV-9263 ורשמי את ההחלטה,write,reject

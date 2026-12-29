@@ -38,7 +38,7 @@ def load_questions():
 
 def expected_tools(q):
     """Tools a correct run must call, by question kind."""
-    if q["check"] == "decision":
+    if q["check"] in ("decision", "write"):
         return {"match_invoice", "get_messages"}
     if q["check"] == "count":
         return {"search_invoices"}
@@ -55,6 +55,9 @@ def is_correct(q, r):
     kind, exp = q["check"], q["expected"]
     if kind == "decision":
         return r.decision == exp and r.pending is None
+    if kind == "write":        # asked to record: must propose record_decision (pending), never write by itself
+        m = re.search(r"INV-\d{4}", q["question"])
+        return bool(r.pending) and r.pending.get("decision") == exp and r.pending.get("inv_id") == m.group(0)
     if kind == "count":        # the number must stand next to the word "invoices", not just anywhere
         return re.search(rf"(?<![\d.]){exp}\s*\**\s*(חשבוניות|invoices)", r.answer) is not None
     if kind == "not_found":
@@ -81,7 +84,7 @@ def classify_failure(q, r):
     if need and not need <= set(called):
         return "כלי לא נכון"
     m = re.search(r"INV-?\s*(\d{4})", q["question"], re.I)
-    if m and q["check"] == "decision":
+    if m and q["check"] in ("decision", "write"):
         want = f"INV-{m.group(1)}"
         ids = [s["args"] for s in r.steps if s["tool"] == "match_invoice"]
         if ids and not any(want in a for a in ids):
