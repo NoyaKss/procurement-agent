@@ -265,8 +265,66 @@
 <section class="sec" id="results">
   <div class="container is-max-desktop">
     <h2>תוצאות</h2>
-    <div class="placeholder"><i class="fas fa-chart-bar fa-2x"></i>
-      <p class="has-text-centered" style="margin-top:.6rem">גרף הצלחה לכל מודל עם רווח וילסון 95%, אחרי הרצת ההערכה</p></div>
+    <p class="lead">בדקנו את הסוכן על 36 שאלות: 21 רגילות, 10 מקרי קצה ו-5 שאין להן תשובה או שדורשות הבהרה.
+      אותו סוכן, אותן הוראות ואותם כלים, ורק המודל מתחלף. כל שאלה מתחילה בשיחה חדשה.</p>
+
+    <div class="card-x" style="padding:1.2rem 1.2rem .6rem">
+      <h3 style="margin-bottom:.2rem">אחוז התשובות הנכונות, עם רווח וילסון 95%</h3>
+      <p style="margin-bottom:.4rem">הנקודה היא התוצאה במבחן, והקו סביבה הוא הטווח שבו התוצאה האמיתית נמצאת כנראה.</p>
+      <svg viewBox="0 0 720 210" role="img" aria-label="Gemini 94% ו-gpt-oss 92%, הרווחים חופפים" style="width:100%;height:auto;direction:ltr">
+        <!-- x axis: 70% at x=40, 100% at x=520 -> 16 px per percent  (x = 40 + (percent - 70) * 16) -->
+        <g stroke="#e3e8eb" stroke-width="1">
+          <line x1="40"  y1="30" x2="40"  y2="160"/><line x1="120" y1="30" x2="120" y2="160"/>
+          <line x1="200" y1="30" x2="200" y2="160"/><line x1="280" y1="30" x2="280" y2="160"/>
+          <line x1="360" y1="30" x2="360" y2="160"/><line x1="440" y1="30" x2="440" y2="160"/>
+          <line x1="520" y1="30" x2="520" y2="160"/>
+        </g>
+        <g font-size="13" fill="#5b6b77" text-anchor="middle">
+          <text x="40" y="180">70%</text><text x="120" y="180">75%</text><text x="200" y="180">80%</text>
+          <text x="280" y="180">85%</text><text x="360" y="180">90%</text><text x="440" y="180">95%</text>
+          <text x="520" y="180">100%</text>
+        </g>
+        <!-- overlap band: 81.9% .. 97.1% -->
+        <rect x="230.4" y="36" width="243.2" height="118" fill="#127c86" fill-opacity="0.07"/>
+        <text x="352" y="200" font-size="12" fill="#5b6b77" text-anchor="middle">אזור החפיפה בין הרווחים</text>
+
+        <!-- Gemini: 34/36 = 94.4%, Wilson [81.9%, 98.5%] -->
+        <g>
+          <line x1="230.4" y1="70" x2="496" y2="70" stroke="#0f5b66" stroke-width="3"/>
+          <line x1="230.4" y1="62" x2="230.4" y2="78" stroke="#0f5b66" stroke-width="3"/>
+          <line x1="496" y1="62" x2="496" y2="78" stroke="#0f5b66" stroke-width="3"/>
+          <circle cx="430.4" cy="70" r="8" fill="#0f5b66"/>
+          <text x="700" y="66" font-size="15" font-weight="700" fill="#1d2b36" text-anchor="end">Gemini 3.5 Flash-Lite</text>
+          <text x="700" y="84" font-size="13" fill="#5b6b77" text-anchor="end">34/36 = 94%  [82%, 98%]</text>
+        </g>
+        <!-- gpt-oss: 33/36 = 91.7%, Wilson [78.2%, 97.1%] -->
+        <g>
+          <line x1="171.2" y1="124" x2="473.6" y2="124" stroke="#ffb547" stroke-width="3"/>
+          <line x1="171.2" y1="116" x2="171.2" y2="132" stroke="#ffb547" stroke-width="3"/>
+          <line x1="473.6" y1="116" x2="473.6" y2="132" stroke="#ffb547" stroke-width="3"/>
+          <circle cx="387.2" cy="124" r="8" fill="#ffb547"/>
+          <text x="700" y="120" font-size="15" font-weight="700" fill="#1d2b36" text-anchor="end">gpt-oss-120b (Groq)</text>
+          <text x="700" y="138" font-size="13" fill="#5b6b77" text-anchor="end">33/36 = 92%  [78%, 97%]</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="table-container" style="margin-top:1.2rem">
+      <table class="table is-fullwidth is-striped" style="direction:rtl">
+        <thead><tr><th>מודל</th><th>נכונות</th><th>רווח וילסון 95%</th><th>רגילות</th><th>מקרי קצה</th><th>בלי תשובה</th></tr></thead>
+        <tbody>
+          <tr><td><span style="direction:ltr;unicode-bidi:isolate">Gemini 3.5 Flash-Lite</span></td><td>34/36</td><td><span style="direction:ltr;unicode-bidi:isolate">[82%, 98%]</span></td><td>21/21</td><td>9/10</td><td>4/5</td></tr>
+          <tr><td><span style="direction:ltr;unicode-bidi:isolate">gpt-oss-120b (Groq)</span></td><td>33/36</td><td><span style="direction:ltr;unicode-bidi:isolate">[78%, 97%]</span></td><td>20/21</td><td>8/10</td><td>5/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top:1rem">
+      <span class="emo">📊</span>
+      <div><b>המודל שבחרנו: Gemini 3.5 Flash-Lite.</b> הרווחים של שני המודלים חופפים, ולכן 36 שאלות לא מספיקות כדי לקבוע
+        שאחד מהם טוב יותר. בחרנו לפי שאר הקריטריונים בטבלת הבחירה: מכסה חינמית גדולה יותר (כ-500 בקשות ביום מול כ-100 ב-Groq).
+        בשאלה שבה מספר החשבונית נכתב בלי INV- נכשלו שני המודלים, ולכן זו חולשה של הסוכן עצמו ולא של מודל מסוים.</div>
+    </div>
   </div>
 </section>
 
